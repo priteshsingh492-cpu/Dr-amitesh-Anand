@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dr. Amitesh Anand</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#faf9f6;--teal:#00897b;--deep:#0d1b2a;--coral:#e06060;
+  --gold:#e6a817;--mint:#e8f5f0;--sky:#eaf2fb;--lav:#ece4f6;
+  --purple:#7e57c2;--neon-pink:#ff006e;--neon-cyan:#00f5ff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--deep);overflow-x:hidden}
+
+/* ===== ELEGANT DNA CANVAS BACKGROUND ===== */
+#dnaBg{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+
+.dna-stripe,.dna-stripe-left{display:none}
+
+.wrapper{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:20px 16px 110px}
+
+.hosp-link{
+  display:block;text-align:center;margin-top:10px;
+  font-size:.72rem;color:var(--teal);font-weight:600;
+  letter-spacing:.5px;text-decoration:none;opacity:.75;
+  transition:opacity .2s;
+}
+.hosp-link:hover{opacity:1;text-decoration:underline}
+
+/* HERO */
+.hero{text-align:center;padding:50px 0 30px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-8px)}}
+@keyframes glitch{
+  0%{text-shadow:0 0 0 transparent,0 0 0 transparent}
+  20%{text-shadow:2px 0 0 var(--neon-pink),-2px 0 0 var(--neon-cyan)}
+  40%{text-shadow:-2px 0 0 var(--neon-pink),2px 0 0 var(--neon-cyan)}
+  60%{text-shadow:2px 0 0 var(--neon-pink),-2px 0 0 var(--neon-cyan)}
+  80%{text-shadow:-2px 0 0 var(--neon-pink),2px 0 0 var(--neon-cyan)}
+  100%{text-shadow:0 0 0 transparent,0 0 0 transparent}
+}
+@keyframes shimmer{from{background-position:0% center}to{background-position:200% center}}
+@keyframes pulse-neon{0%,100%{box-shadow:0 0 10px var(--neon-cyan),inset 0 0 20px rgba(0,245,255,.1)}50%{box-shadow:0 0 20px var(--neon-cyan),inset 0 0 30px rgba(0,245,255,.2)}}
+
+.photo-wrap{width:180px;height:180px;margin:0 auto 24px;position:relative}
+.photo-wrap::before{
+  content:'';position:absolute;inset:-8px;border-radius:50%;
+  background:conic-gradient(var(--neon-cyan),var(--neon-pink),var(--gold),var(--neon-cyan));
+  animation:pulse-neon 2.5s ease-in-out infinite;
+  filter:blur(0px);
+}
+.photo-wrap::after{
+  content:'◆';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;font-size:3rem;color:var(--neon-cyan);opacity:0.15;
+  animation:float 3s ease-in-out infinite;font-weight:bold;
+}
+.photo-wrap img{
+  position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid var(--cream);
+  display:block;box-shadow:0 0 40px rgba(0,245,255,.3),0 0 80px rgba(255,0,110,.15);
+  filter:brightness(1.05) contrast(1.1);
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;
+  animation:fadeIn .7s ease both;letter-spacing:-1px;
+  background:linear-gradient(135deg,var(--deep),var(--teal),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{font-size:.85rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-top:6px;animation:fadeIn .7s .15s ease both}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;animation:fadeIn .7s .3s ease both}
+.htag{
+  background:linear-gradient(135deg,rgba(0,245,255,.1),rgba(255,0,110,.1));
+  border:1.5px solid rgba(0,245,255,.3);border-radius:28px;padding:8px 18px;
+  font-size:.74rem;font-weight:700;color:var(--teal);backdrop-filter:blur(10px);
+  transition:all .3s;
+}
+.htag:hover{background:linear-gradient(135deg,rgba(0,245,255,.2),rgba(255,0,110,.2));border-color:var(--neon-pink);color:var(--neon-pink)}
+
+/* BUTTON */
+.ag-trigger{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:28px auto 0;padding:14px 30px;border-radius:40px;
+  background:linear-gradient(135deg,var(--deep),var(--teal));
+  color:#fff;font-size:.82rem;font-weight:700;
+  border:2px solid var(--neon-cyan);cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .3s;box-shadow:0 0 20px rgba(0,245,255,.3);
+}
+.ag-trigger:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(0,245,255,.6);border-color:var(--neon-pink)}
+.ag-trigger:active{transform:translateY(-1px)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0}
+.st{
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,137,123,.05));
+  border-radius:20px;padding:28px 14px;text-align:center;
+  box-shadow:0 8px 32px rgba(0,0,0,.08);border:1.5px solid rgba(0,137,123,.1);
+  cursor:pointer;transition:all .3s;position:relative;overflow:hidden;
+}
+.st::before{
+  content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(0,245,255,.1));
+  opacity:0;transition:opacity .3s;
+}
+.st:hover{
+  transform:translateY(-6px);box-shadow:0 12px 48px rgba(0,137,123,.15);
+  border-color:var(--neon-cyan);
+}
+.st:hover::before{opacity:1}
+.st-n{
+  font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;
+  color:var(--teal);position:relative;z-index:1;
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+}
+.st:hover .st-n{color:var(--neon-pink);transform:scale(1.15)}
+.st-l{font-size:.75rem;color:#607d8b;font-weight:600;margin-top:8px;letter-spacing:1px;text-transform:uppercase;position:relative;z-index:1}
+
+/* STAT TOGGLE INDICATORS */
+.st-toggle{
+  position:absolute;top:8px;right:8px;width:24px;height:24px;
+  background:var(--neon-cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;color:#fff;font-weight:900;opacity:0;transition:all .3s;
+}
+.st:hover .st-toggle{opacity:1;animation:float .6s ease-in-out infinite}
+
+.stitle{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;text-align:center;margin:40px 0 20px;letter-spacing:-1px}
+.stitle span{color:var(--teal)}
+
+/* DIVIDER DNA */
+.dna-divider{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin:36px auto 28px;opacity:.18;
+}
+.dna-divider .dna-line{width:80px;height:2px;background:linear-gradient(90deg,var(--teal),var(--neon-cyan));border-radius:2px}
+.dna-divider svg{width:28px;height:28px;color:var(--teal)}
+
+/* ACH */
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ach{
+  background:linear-gradient(135deg,#fff,rgba(0,245,255,.05));
+  border-radius:22px;padding:28px 20px;text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.06);border:1.5px solid rgba(0,245,255,.15);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;
+}
+.ach::before{
+  content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(0,245,255,.15));
+  opacity:0;transition:opacity .3s;
+}
+.ach:hover{border-color:var(--neon-cyan);transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(0,245,255,.2)}
+.ach:hover::before{opacity:1}
+.ach-i{font-size:2.8rem;margin-bottom:14px;position:relative;z-index:1}
+.ach h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:800;position:relative;z-index:1}
+.ach p{font-size:.78rem;color:#607d8b;margin-top:6px;line-height:1.5;position:relative;z-index:1}
+.ach-wide{grid-column:1/-1}
+
+.surgery-banner{
+  margin-top:20px;background:linear-gradient(135deg,var(--deep),#1b3a4b);
+  border-radius:22px;padding:40px;text-align:center;color:#fff;
+  position:relative;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.15);
+}
+.surgery-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 50%,rgba(0,245,255,.1),transparent),
+            radial-gradient(circle at 80% 50%,rgba(255,0,110,.1),transparent);
+  animation:shimmer 3s ease infinite;background-size:200% 100%;
+}
+.sb-n{font-family:'Playfair Display',serif;font-size:3.6rem;font-weight:900;color:var(--neon-pink);position:relative;z-index:1}
+.sb-l{font-size:.85rem;opacity:.7;letter-spacing:2.5px;margin-top:6px;position:relative;z-index:1;text-transform:uppercase}
+
+/* SKILLS */
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sk{
+  background:linear-gradient(135deg,#fff,rgba(0,245,255,.03));
+  border-radius:20px;padding:22px;border-left:5px solid var(--teal);
+  box-shadow:0 4px 16px rgba(0,0,0,.05);transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.sk::before{
+  content:'';position:absolute;right:-30px;top:-30px;width:80px;height:80px;
+  background:radial-gradient(circle,var(--teal),transparent);opacity:0;transition:opacity .3s;
+}
+.sk:nth-child(2){border-left-color:var(--coral)}
+.sk:nth-child(3){border-left-color:var(--gold)}
+.sk:nth-child(4){border-left-color:#7e57c2}
+.sk:hover{transform:translateX(6px) translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.sk:hover::before{opacity:0.2}
+.sk h4{font-size:.92rem;font-weight:800;position:relative;z-index:1}
+.sk p{font-size:.75rem;color:#607d8b;margin-top:4px;line-height:1.45;position:relative;z-index:1}
+.sk-bar{height:6px;background:#e0f2f1;border-radius:8px;margin-top:12px;overflow:hidden}
+.sk-fill{height:100%;border-radius:8px;width:0;transition:width 1.5s cubic-bezier(.34,1.56,.64,1);background:linear-gradient(90deg,var(--teal),var(--neon-cyan))}
+
+/* QUOTES */
+.quotes{margin-top:24px}
+.qc{
+  background:linear-gradient(135deg,#fff,rgba(0,245,255,.03));
+  border-radius:22px;padding:28px;margin-bottom:16px;position:relative;
+  box-shadow:0 4px 16px rgba(0,0,0,.05);border:1.5px solid rgba(0,245,255,.1);
+  transition:all .3s;
+}
+.qc::before{
+  content:'\201C';position:absolute;top:-4px;left:14px;
+  font-family:'Playfair Display',serif;font-size:5rem;color:var(--neon-cyan);opacity:.08;line-height:1;
+}
+.q-type{
+  display:inline-block;font-size:.62rem;padding:6px 14px;border-radius:20px;
+  font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;
+  transition:all .3s;
+}
+.qt-s{background:var(--lav);color:#5e35b1}
+.qt-m{background:var(--mint);color:var(--teal)}
+.qt-w{background:#fff8e1;color:#ef6c00}
+.qc:hover{transform:translateX(4px);border-color:var(--neon-cyan);box-shadow:0 8px 24px rgba(0,245,255,.15)}
+.qc p{font-family:'Playfair Display',serif;font-size:.95rem;line-height:1.7;font-style:italic;color:#37474f;position:relative;z-index:1}
+.q-attr{font-size:.76rem;color:var(--teal);font-weight:700;margin-top:10px;font-style:normal}
+
+/* MEMBERSHIPS */
+.mem-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:32px}
+.mem{
+  background:linear-gradient(135deg,var(--mint),var(--sky));border-radius:14px;
+  padding:12px 26px;font-weight:700;font-size:.87rem;color:var(--deep);
+  letter-spacing:1.2px;box-shadow:0 4px 12px rgba(0,137,123,.12);
+  transition:all .3s;border:1.5px solid rgba(0,137,123,.2);
+}
+.mem:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,137,123,.2);border-color:var(--neon-cyan)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:32px;border-left:3px solid var(--neon-cyan);max-width:580px;margin:0 auto}
+.tl{position:relative;margin-bottom:24px;background:linear-gradient(135deg,#fff,rgba(0,245,255,.03));border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.05);border:1.5px solid rgba(0,245,255,.1);transition:all .3s}
+.tl::before{content:'';position:absolute;left:-39px;top:24px;width:18px;height:18px;border-radius:50%;background:var(--neon-cyan);border:4px solid var(--cream);box-shadow:0 0 12px var(--neon-cyan)}
+.tl:hover{transform:translateX(8px);border-color:var(--neon-cyan);box-shadow:0 8px 24px rgba(0,245,255,.15)}
+.tl-y{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--neon-pink)}
+.tl-t{font-weight:800;font-size:.95rem;margin-top:4px}
+.tl-d{font-size:.78rem;color:#607d8b;margin-top:6px;line-height:1.5}
+
+.ln-wrap{text-align:center;margin-top:40px}
+.ln-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#0077b5,#00a8e8);color:#fff;
+  border-radius:40px;padding:16px 40px;font-size:.92rem;font-weight:700;
+  text-decoration:none;font-family:'DM Sans',sans-serif;
+  box-shadow:0 8px 30px rgba(0,119,181,.3);transition:all .3s;
+  border:2px solid transparent;
+}
+.ln-btn:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,119,181,.4);border-color:var(--neon-cyan)}
+.ln-btn svg{width:22px;height:22px;fill:#fff}
+
+.taskbar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-top:2px solid rgba(0,245,255,.2);padding:8px 0;display:flex;justify-content:center;gap:20px}
+.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.62rem;color:#90a4ae;font-weight:700;text-decoration:none;padding:6px 16px;border-radius:12px;transition:all .2s}
+.tb:hover{color:var(--neon-cyan);background:rgba(0,245,255,.08)}
+.tb .ti{font-size:1.25rem;transition:all .2s}
+.tb:hover .ti{transform:scale(1.2) rotate(5deg)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:600px){
+  .hero h1{font-size:2.2rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .ach-grid,.sk-grid{grid-template-columns:1fr}
+  .ach-wide{grid-column:1}
+  .dna-stripe,.dna-stripe-left{width:30px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="dnaBg"></canvas>
+
+<div class="wrapper">
+
+  <section class="hero" id="home">
+    <div class="photo-wrap">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300897b;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23004d40;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='100' fill='url(%23grad1)'/%3E%3Ctext x='100' y='110' font-size='60' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle' opacity='0.4'%3EDA%3C/text%3E%3C/svg%3E" alt="Dr. Amitesh Anand">
+    </div>
+    <h1>Dr. Amitesh Anand</h1>
+    <p class="hero-sub">Medical Excellence ✦ Surgical Mastery</p>
+    <div class="hero-tags">
+      <span class="htag">🏥 Expert Surgeon</span>
+      <span class="htag">🎓 Board Certified</span>
+      <span class="htag">⭐ Award Winner</span>
+      <span class="htag">🔬 Innovator</span>
+    </div>
+    <button class="ag-trigger" id="agBtn">
+      <span>Explore Profile</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+    <a href="#" class="hosp-link">🏨 Hospital Affiliation</a>
+  </section>
+
+  <section class="stats ag-item rv" id="stats">
+    <div class="st">
+      <div class="st-toggle">+</div>
+      <div class="st-n" data-t="10000">0</div>
+      <div class="st-l">Happy Patients</div>
+    </div>
+    <div class="st">
+      <div class="st-toggle">+</div>
+      <div class="st-n" data-t="1000">0</div>
+      <div class="st-l">Surgeries</div>
+    </div>
+    <div class="st">
+      <div class="st-toggle">+</div>
+      <div class="st-n" data-t="98">0</div>
+      <div class="st-l">Success Rate %</div>
+    </div>
+    <div class="st">
+      <div class="st-toggle">+</div>
+      <div class="st-n" data-t="25">0</div>
+      <div class="st-l">Yrs Experience</div>
+    </div>
+  </section>
+
+  <h2 class="stitle">Professional <span>Achievements</span></h2>
+  <div class="ach-grid ag-item rv">
+    <div class="ach">
+      <div class="ach-i">🏆</div>
+      <h3>Excellence Award 2023</h3>
+      <p>Recognized for outstanding contribution to surgical excellence and patient care</p>
+    </div>
+    <div class="ach">
+      <div class="ach-i">📚</div>
+      <h3>Published Research</h3>
+      <p>45+ peer-reviewed publications in leading medical journals worldwide</p>
+    </div>
+    <div class="ach">
+      <div class="ach-i">👨‍🏫</div>
+      <h3>Medical Educator</h3>
+      <p>Mentoring 50+ residents and fellows in advanced surgical techniques</p>
+    </div>
+    <div class="ach">
+      <div class="ach-i">🌍</div>
+      <h3>International Speaker</h3>
+      <p>Keynote presentations at 30+ international medical conferences</p>
+    </div>
+    <div class="ach ach-wide">
+      <div class="ach-i">✂️</div>
+      <h3>Specialized Surgical Expertise</h3>
+      <p>Advanced minimally invasive procedures, robotic surgery, and cutting-edge laparoscopic techniques with 98% success rate across 1000+ complex cases</p>
+    </div>
+  </div>
+
+  <div class="dna-divider">
+    <div class="dna-line"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12.5,7H11V13L16.25,16L17,14.92L12.5,11.86V7Z"/></svg>
+    <div class="dna-line"></div>
+  </div>
+
+  <h2 class="stitle"><span>Core</span> Competencies</h2>
+  <div class="sk-grid ag-item rv">
+    <div class="sk">
+      <h4>Surgical Precision</h4>
+      <p>Expert in complex surgical procedures with meticulous attention to detail</p>
+      <div class="sk-bar"><div class="sk-fill" data-w="95%"></div></div>
+    </div>
+    <div class="sk">
+      <h4>Patient Care</h4>
+      <p>Comprehensive patient management and compassionate treatment approach</p>
+      <div class="sk-bar"><div class="sk-fill" data-w="98%"></div></div>
+    </div>
+    <div class="sk">
+      <h4>Research & Innovation</h4>
+      <p>Pioneering new surgical techniques and contributing to medical advancement</p>
+      <div class="sk-bar"><div class="sk-fill" data-w="92%"></div></div>
+    </div>
+    <div class="sk">
+      <h4>Leadership</h4>
+      <p>Inspiring and mentoring the next generation of surgical professionals</p>
+      <div class="sk-bar"><div class="sk-fill" data-w="88%"></div></div>
+    </div>
+  </div>
+
+  <div class="dna-divider">
+    <div class="dna-line"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,3H5C3.9,3 3,3.9 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M19,5V19H5V5H19Z"/></svg>
+    <div class="dna-line"></div>
+  </div>
+
+  <h2 class="stitle">Specialty <span>Highlights</span></h2>
+  <div class="surgery-banner ag-item rv">
+    <div class="sb-n" data-t="1000">0</div>
+    <div class="sb-l">+ Successful Surgeries</div>
+  </div>
+
+  <div class="dna-divider">
+    <div class="dna-line"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+    <div class="dna-line"></div>
+  </div>
+
+  <h2 class="stitle">Professional <span>Testimonials</span></h2>
+  <div class="quotes ag-item rv">
+    <div class="qc">
+      <span class="q-type">patient</span>
+      <p>"Dr. Anand's expertise and compassionate care completely transformed my health journey. Highly recommended!"</p>
+      <div class="q-attr">— Patient, 2024</div>
+    </div>
+    <div class="qc">
+      <span class="q-type">medical</span>
+      <p>"An exceptional surgeon and mentor. His innovative approach to surgical challenges sets new standards in the field."</p>
+      <div class="q-attr">— Medical Colleague</div>
+    </div>
+    <div class="qc">
+      <span class="q-type">industry</span>
+      <p>"Dr. Anand's contributions to surgical advancement have impacted thousands of lives worldwide."</p>
+      <div class="q-attr">— Healthcare Director</div>
+    </div>
+  </div>
+
+  <div class="dna-divider">
+    <div class="dna-line"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M14.6,7.8L13.9,12.4L10.4,14.6L15,14C15,14 16,13.6 16,12.4C16,11 15.6,10 14.6,7.8Z"/></svg>
+    <div class="dna-line"></div>
+  </div>
+
+  <h2 class="stitle">Professional <span>Memberships</span></h2>
+  <div class="mem-row ag-item rv">
+    <div class="mem">American Medical Association</div>
+    <div class="mem">Surgical Society Int'l</div>
+    <div class="mem">Research Board</div>
+    <div class="mem">Clinical Excellence</div>
+  </div>
+
+  <div class="dna-divider">
+    <div class="dna-line"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11,18H13V16H11V18M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,20C7.1,20 4,16.9 4,12C4,7.1 7.1,4 12,4C16.9,4 20,7.1 20,12C20,16.9 16.9,20 12,20M12,6C9.24,6 7,8.24 7,11H9C9,9.34 10.34,8 12,8C13.66,8 15,9.34 15,11C15,13 13,13.5 13,15H15C15,13 17,12.5 17,11C17,8.24 14.76,6 12,6Z"/></svg>
+    <div class="dna-line"></div>
+  </div>
+
+  <h2 class="stitle">Career <span>Timeline</span></h2>
+  <div class="timeline ag-item rv">
+    <div class="tl">
+      <div class="tl-y">2024</div>
+      <div class="tl-t">Chief Surgeon Appointment</div>
+      <div class="tl-d">Appointed as Chief of Surgical Services</div>
+    </div>
+    <div class="tl">
+      <div class="tl-y">2022</div>
+      <div class="tl-t">Excellence Award</div>
+      <div class="tl-d">Received national recognition for surgical excellence</div>
+    </div>
+    <div class="tl">
+      <div class="tl-y">2018</div>
+      <div class="tl-t">Fellowship Completion</div>
+      <div class="tl-d">Advanced surgical training and specialization</div>
+    </div>
+    <div class="tl">
+      <div class="tl-y">2010</div>
+      <div class="tl-t">Medical Practice Established</div>
+      <div class="tl-d">Founded specialized surgical practice</div>
+    </div>
+  </div>
+
+  <div class="ln-wrap ag-item rv">
+    <a href="#" class="ln-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      Connect on LinkedIn
+    </a>
+  </div>
+
+</div>
+
+<div class="taskbar">
+  <a href="#home" class="tb"><div class="ti">🏠</div><div>Home</div></a>
+  <a href="#stats" class="tb"><div class="ti">📊</div><div>Stats</div></a>
+  <a href="#" class="tb"><div class="ti">🎓</div><div>Skills</div></a>
+  <a href="#" class="tb"><div class="ti">📧</div><div>Contact</div></a>
+</div>
+
+<script>
+(function(){
+  const canvas = document.getElementById('dnaBg');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight});
+
+  const strands = [
+    {fx:0.05, c1:'#00897b', c2:'#80cbc4', phOff:0},
+    {fx:0.22, c1:'#00f5ff', c2:'#b2dfdb', phOff:1.1},
+    {fx:0.50, c1:'#00897b', c2:'#80cbc4', phOff:2.2},
+    {fx:0.78, c1:'#ff006e', c2:'#e06060', phOff:3.3},
+    {fx:0.95, c1:'#00897b', c2:'#b2dfdb', phOff:4.4},
+  ];
+
+  let t = 0;
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    strands.forEach(s => {
+      const cx   = W * s.fx;
+      const amp  = Math.min(W * 0.028, 26);
+      const per  = 260;
+      const spd  = t * 0.18;
+
+      ctx.beginPath();
+      for(let y = 0; y <= H; y += 2){
+        const phase = ((y + spd + s.phOff * per * 0.4) / per) * Math.PI * 2;
+        const x = cx + Math.sin(phase) * amp;
+        y === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = s.c1;
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.22;
+      ctx.stroke();
+
+      ctx.beginPath();
+      for(let y = 0; y <= H; y += 2){
+        const phase = ((y + spd + s.phOff * per * 0.4) / per) * Math.PI * 2;
+        const x = cx - Math.sin(phase) * amp;
+        y === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = s.c2;
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.22;
+      ctx.stroke();
+
+      const rungStep = per / 8;
+      for(let y = 0; y <= H + rungStep; y += rungStep){
+        const phase = ((y + spd + s.phOff * per * 0.4) / per) * Math.PI * 2;
+        const x1 = cx + Math.sin(phase) * amp;
+        const x2 = cx - Math.sin(phase) * amp;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.strokeStyle = s.c1;
+        ctx.lineWidth = 1.2;
+        ctx.globalAlpha = 0.12;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(x1, y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = s.c1;
+        ctx.globalAlpha = 0.25;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x2, y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = s.c2;
+        ctx.globalAlpha = 0.25;
+        ctx.fill();
+      }
+    });
+
+    ctx.globalAlpha = 1;
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Reveal on scroll
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>ro.observe(e));
+
+// Counters
+function ease(v){return 1-Math.pow(1-v,3)}
+function count(el){
+  const tgt=+el.dataset.t,dur=2000,st=performance.now();
+  const suf=tgt>=500?'+':tgt===98?'%':'';
+  (function tick(now){
+    const p=Math.min((now-st)/dur,1);
+    el.textContent=Math.floor(tgt*ease(p)).toLocaleString()+suf;
+    if(p<1)requestAnimationFrame(tick);
+  })(st);
+}
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.querySelectorAll('[data-t]').forEach(count);co.unobserve(e.target)}
+}),{threshold:.25});
+document.querySelectorAll('.stats,.surgery-banner').forEach(e=>co.observe(e));
+
+// Skill bars
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.style.width=e.target.dataset.w;so.unobserve(e.target)}
+}),{threshold:.3});
+document.querySelectorAll('.sk-fill').forEach(e=>so.observe(e));
+
+// Smooth scroll for taskbar
+document.querySelectorAll('.tb').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = btn.getAttribute('href');
+    if (target && target !== '#') {
+      document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// Button scroll to stats
+document.getElementById('agBtn').addEventListener('click', function(){
+  document.getElementById('stats').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
